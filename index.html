@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бухта: Слияние предметов — Cove Merge Puzzle | Devear</title>
+  <meta name="description" content="Объединяйте ракушки, выполняйте заказы жителей и зажгите маяк. Посмотрите, как играть в «Бухту» (Cove Merge Puzzle), и узнайте, как управлять данными игры.">
+  <link rel="icon" href="media/icon.webp">
+  <style>
+    @font-face{font-family:Nunito;src:url(/media/Nunito-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+    *{box-sizing:border-box}
+    body{margin:auto;max-width:1220px;padding:0 5%;font:18px/1.5 "Segoe UI",sans-serif;color:#12364b;min-height:100vh;
+      background:radial-gradient(ellipse at 92% 9%,#fff5ce,transparent 42%),linear-gradient(155deg,#d0f6ff,#f7fcfc 57%,#c2f4e9)}
+    a{color:inherit;text-underline-offset:.2em}
+    a:hover{color:#006963}
+    header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    header,footer{padding:24px 0}
+    header a:first-child{font:bold 30px Arial;letter-spacing:-1.6px;text-decoration:none}
+    header span{color:#08746d}
+    main{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:5%;padding:5vh 0 8vh}
+    img{display:block;border-radius:24%;box-shadow:0 10px 24px #063c6129}
+    h1{font:800 clamp(66px,7vw,92px)/1 Nunito,"Segoe UI",sans-serif;letter-spacing:-.05em;color:#07528b;margin:18px 0 0}
+    h1 span{display:block;font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;color:#08746d;line-height:1.15}
+    p{max-width:42ch;margin:16px 0 0}
+    .name{font-weight:600;letter-spacing:.02em;color:#486379;margin:8px 0 20px}
+    video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:24px;box-shadow:0 18px 48px #063c6133;background:#074778}
+    section{border-block:1px solid #18536738;padding:22px 0}
+    nav{justify-content:flex-start;gap:12px 28px}
+    footer,section,header{font-size:16px}
+    section strong{display:block;margin-bottom:12px}
+    @media(max-width:800px){
+      body{max-width:670px;font-size:17px}
+      main{grid-template-columns:1fr;gap:24px;padding:14px 0 32px}
+      main img{width:80px;height:80px}
+      h1{margin-top:14px}
+      p{max-width:none}
+      nav{align-items:flex-start;flex-direction:column}
+      header{gap:8px;font-size:15px}
+      header a:first-child{font-size:24px}
+      video{border-radius:16px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">Dev<span>ear</span></a>
+    <a href="#privacy">Конфиденциальность</a>
+  </header>
+  <main>
+    <div>
+      <img src="media/icon.webp" alt="" width="112" height="112">
+      <h1 aria-label="Бухта: Слияние предметов">Бухта <span>Слияние предметов</span></h1>
+      <p class="name" lang="en">Cove Merge Puzzle</p>
+      <p>Лодки возвращаются в порт, а на пристани погасли фонари. Помогите капитану Тоше зажечь маяк!</p>
+      <p>Две розовые ракушки превращаются в витую, а две витые — в морскую звезду. Выполняйте заказы жителей и тратьте монеты на ремонт. Вас ждут 20 локаций — от маяка до Большой регаты.</p>
+    </div>
+    <video aria-label="Как играть в «Бухту» — ролик с русскими титрами и музыкой, 18 секунд" controls playsinline preload="none" poster="media/merge.webp" width="1920" height="1080">
+      <source src="media/cove-merge-puzzle.mp4" type="video/mp4">
+      <a href="media/cove-merge-puzzle.mp4">Открыть ролик об игре</a>
+    </video>
+  </main>
+  <section id="privacy">
+    <strong>Данные и настройки игры</strong>
+    <nav aria-label="Документы об обработке данных">
+      <a href="privacy-policy-ru.html">Политика конфиденциальности</a>
+      <a href="data-subject-rights-ru.html">Права и удаление данных</a>
+      <a lang="en" href="privacy-policy.html">Privacy Policy</a>
+      <a lang="en" href="data-subject-rights.html">Data Subject Rights</a>
+    </nav>
+  </section>
+  <footer>ИП Усольцев Андрей Николаевич<a href="mailto:fenix72rus@gmail.com">fenix72rus@gmail.com</a></footer>
+</body>
+</html>
