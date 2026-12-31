@@ -3,6 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Keep published English URLs intact and allow explicit language links.
+    const url = new URL(location.href);
+    const locale = url.searchParams.get('lang') || navigator.language || navigator.languages?.[0] || 'en';
+    const lang = locale.toLowerCase().split(/[-_]/)[0];
+    if (lang === 'ru' || lang === 'ko') {
+      url.pathname = url.pathname.replace(/(?:\.html)?$/, '-' + lang + '.html');
+      url.searchParams.delete('lang');
+      location.replace(url);
+    }
+  </script>
   <title>Data Subject Rights | Cove Merge Puzzle</title>
   <link rel="icon" href="media/icon.webp">
   <style>
@@ -45,21 +56,30 @@
       nav { display: none; }
       main { border: 0; }
     }
+
+    .languages { display: flex; flex-wrap: wrap; gap: 1em; margin: 0 0 .75em; font-size: .925rem; }
+    .languages [aria-current] { text-decoration: none; font-weight: 700; }
+    html:lang(ko) { word-break: keep-all; }
+    @media print { .languages { display: none; } }
   </style>
 </head>
 <body>
   <header>
-    <p class="app"><a href="./">Cove Merge Puzzle</a></p>
+    <nav class="languages" aria-label="Language">
+      <a lang="en" hreflang="en" href="data-subject-rights.html?lang=en" aria-current="true">English</a>
+      <a lang="ru" hreflang="ru" href="data-subject-rights-ru.html">Русский</a>
+      <a lang="ko" hreflang="ko" href="data-subject-rights-ko.html">한국어</a>
+    </nav>
+    <p class="app"><a href="./?lang=en">Cove Merge Puzzle</a></p>
     <nav aria-label="Privacy pages">
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="data-subject-rights.html" aria-current="page">Data Subject Rights</a>
-      <a href="data-subject-rights-ru.html" lang="ru">Русский</a>
+      <a href="privacy-policy.html?lang=en">Privacy Policy</a>
+      <a href="data-subject-rights.html?lang=en" aria-current="page">Data Subject Rights</a>
     </nav>
   </header>
   <main>
     <h1>Data Subject Rights</h1>
     <p class="date">Effective <time datetime="2026-12-27">December 27, 2026</time></p>
-    <p>This page explains how to delete a Cove Merge Puzzle save and contact the developer, Andrei Nikolaevich Usoltsev (individual entrepreneur, Devear). The game is also called <span lang="ru">«Бухта: Слияние предметов»</span>. The <a href="privacy-policy.html">Privacy Policy</a> explains what data is processed.</p>
+    <p>This page explains how to delete a Cove Merge Puzzle save and contact the developer, Andrei Nikolaevich Usoltsev (individual entrepreneur, Devear). The game is also called <span lang="ru">«Бухта: Слияние предметов»</span>. The <a href="privacy-policy.html?lang=en">Privacy Policy</a> explains what data is processed.</p>
 
     <h2>How to delete data on your device</h2>
     <ul>

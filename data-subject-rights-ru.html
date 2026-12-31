@@ -45,15 +45,24 @@
       nav { display: none; }
       main { border: 0; }
     }
+
+    .languages { display: flex; flex-wrap: wrap; gap: 1em; margin: 0 0 .75em; font-size: .925rem; }
+    .languages [aria-current] { text-decoration: none; font-weight: 700; }
+    html:lang(ko) { word-break: keep-all; }
+    @media print { .languages { display: none; } }
   </style>
 </head>
 <body>
   <header>
-    <p class="app"><a href="./">Бухта: Слияние предметов</a></p>
+    <nav class="languages" aria-label="Язык">
+      <a lang="en" hreflang="en" href="data-subject-rights.html?lang=en">English</a>
+      <a lang="ru" hreflang="ru" href="data-subject-rights-ru.html" aria-current="true">Русский</a>
+      <a lang="ko" hreflang="ko" href="data-subject-rights-ko.html">한국어</a>
+    </nav>
+    <p class="app"><a href="./?lang=ru">Бухта: Слияние предметов</a></p>
     <nav aria-label="Документы об обработке данных">
       <a href="privacy-policy-ru.html">Политика конфиденциальности</a>
       <a href="data-subject-rights-ru.html" aria-current="page">Права пользователей</a>
-      <a href="data-subject-rights.html" lang="en">English</a>
     </nav>
   </header>
   <main>

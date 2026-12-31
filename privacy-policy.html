@@ -3,6 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Keep published English URLs intact and allow explicit language links.
+    const url = new URL(location.href);
+    const locale = url.searchParams.get('lang') || navigator.language || navigator.languages?.[0] || 'en';
+    const lang = locale.toLowerCase().split(/[-_]/)[0];
+    if (lang === 'ru' || lang === 'ko') {
+      url.pathname = url.pathname.replace(/(?:\.html)?$/, '-' + lang + '.html');
+      url.searchParams.delete('lang');
+      location.replace(url);
+    }
+  </script>
   <title>Privacy Policy | Cove Merge Puzzle</title>
   <link rel="icon" href="media/icon.webp">
   <style>
@@ -45,15 +56,24 @@
       nav { display: none; }
       main { border: 0; }
     }
+
+    .languages { display: flex; flex-wrap: wrap; gap: 1em; margin: 0 0 .75em; font-size: .925rem; }
+    .languages [aria-current] { text-decoration: none; font-weight: 700; }
+    html:lang(ko) { word-break: keep-all; }
+    @media print { .languages { display: none; } }
   </style>
 </head>
 <body>
   <header>
-    <p class="app"><a href="./">Cove Merge Puzzle</a></p>
+    <nav class="languages" aria-label="Language">
+      <a lang="en" hreflang="en" href="privacy-policy.html?lang=en" aria-current="true">English</a>
+      <a lang="ru" hreflang="ru" href="privacy-policy-ru.html">Русский</a>
+      <a lang="ko" hreflang="ko" href="privacy-policy-ko.html">한국어</a>
+    </nav>
+    <p class="app"><a href="./?lang=en">Cove Merge Puzzle</a></p>
     <nav aria-label="Privacy pages">
-      <a href="privacy-policy.html" aria-current="page">Privacy Policy</a>
-      <a href="data-subject-rights.html">Data Subject Rights</a>
-      <a href="privacy-policy-ru.html" lang="ru">Русский</a>
+      <a href="privacy-policy.html?lang=en" aria-current="page">Privacy Policy</a>
+      <a href="data-subject-rights.html?lang=en">Data Subject Rights</a>
     </nav>
   </header>
   <main>
@@ -84,7 +104,7 @@
 
     <h2>Children and your rights</h2>
     <p>Children can play without giving their name, date of birth or contact details. The services described above may process technical data and identifiers. Parents and guardians can contact the developer about a child’s data.</p>
-    <p>See <a href="data-subject-rights.html">Data Subject Rights</a> to learn how to delete a save or request a copy, correction or deletion of records.</p>
+    <p>See <a href="data-subject-rights.html?lang=en">Data Subject Rights</a> to learn how to delete a save or request a copy, correction or deletion of records.</p>
     <p>We will post any changes on this page with an updated effective date.</p>
   </main>
   <footer><a href="mailto:fenix72rus@gmail.com">fenix72rus@gmail.com</a></footer>
